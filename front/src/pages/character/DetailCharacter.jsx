@@ -7,9 +7,7 @@ import CommentForm from '../../components/comments/CommentForm.jsx'
 import CommentList from '../../components/comments/CommentList.jsx'
 const { deleteCharacterComment, submitComment } = useApiCharacters()
 import { toast } from 'sonner'
-
-const user = JSON.parse(localStorage.getItem('user') || 'null')
-
+import { useSession } from '../../context/session.context.jsx'
 
 const HOUSE_COLORS = {
   Gryffindor: "#740001",
@@ -21,6 +19,7 @@ const HOUSE_COLORS = {
 const NO_IMAGE = "https://www.freeiconspng.com/thumbs/no-image-icon/no-image-icon-6.png"
 
 export default function DetailCharacter() {
+  const { user } = useSession();
   const { id } = useParams()
   const navigate = useNavigate()
   const [estado, setEstado] = useState('LOADING')

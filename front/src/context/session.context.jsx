@@ -8,9 +8,26 @@ export function useSession() {
     return useContext(context)
 }
 
+function leerSesion() {
+    const user = JSON.parse(localStorage.getItem("user") || "null")
+    if (!user?.token) return null
+
+    try {
+        const { exp } = jwtDecode(user.token)
+        if (exp * 1000 < Date.now()) { // exp está en segundos, Date.now() en milisegundos
+        localStorage.removeItem("user")
+        return null
+        }
+        return user
+    } catch {
+        localStorage.removeItem("user")// token inválido
+        return null
+    }
+}
+
 export function SessionProvider({ children }) {
-    // arranca con lo que haya en ls asi no se pierde la sesion
-    const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("user") || "null"))
+
+    const [user, setUser] = useState(leerSesion)
 
     const login = (userData) => {
         localStorage.setItem("user", JSON.stringify(userData))

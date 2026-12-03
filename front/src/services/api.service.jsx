@@ -11,6 +11,12 @@ export function call(uri, method = "GET", body = undefined) {
         body: JSON.stringify(body),
     })
         .then((res) => {
+            if (res.status === 401 && token) {
+                // con token vencido -> limpio y al login
+                localStorage.removeItem("user")
+                window.location.href = "/login"
+                return
+    }
             if (!res.ok) throw new Error()
             else return res.json()
         })
